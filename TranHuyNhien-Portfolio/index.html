@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trần Huy Nhiên — Product BA · Thư Viện Cổ Giữa Rừng Nguyên Sinh</title>
+<meta name="description" content="Portfolio tương tác 3D của Trần Huy Nhiên — sinh viên MIS @ HUB, định hướng Product Business Analyst. Giải mã hệ thống phức tạp, kiến tạo sản phẩm giá trị." />
+<meta name="theme-color" content="#091710" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23091710'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23eab308' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23eab308'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<canvas id="fireflies" aria-hidden="true"></canvas>
+
+<header class="site-nav" id="site-nav">
+  <a class="brand" href="#hero">
+    <span class="brand-sigil" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+        <path d="M16 2 29 16 16 30 3 16Z" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 8 23 16 16 24 9 16Z" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="1.6" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="brand-text">Trần Huy Nhiên<small>Product BA · MIS @ HUB</small></span>
+  </a>
+
+  <nav class="nav-links" aria-label="Điều hướng chính">
+    <a href="#about">Bản Đồ Kỹ Năng</a>
+    <a href="#archive">Kho Lưu Trữ</a>
+    <a href="#contact">Guild Hall</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Bật/tắt nhạc nền Celtic" aria-label="Bật nhạc nền Celtic">
+      <svg class="icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M20 6a9 9 0 0 1 0 12"/>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="m16 9 5 6M21 9l-5 6"/>
+      </svg>
+      <span class="sound-label">Nhạc nền: tắt</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-stage" aria-hidden="true">
+      <div class="hero-layer hero-layer--sky" style="--d:10"></div>
+      <div class="hero-layer hero-layer--art" style="--d:22; --d2:14">
+        <div class="hero-art-img"></div>
+      </div>
+      <div class="hero-layer hero-layer--glow" style="--d:34">
+        <span class="fx-glow fx-lamp"></span>
+        <span class="fx-glow fx-book"></span>
+        <div class="fairy-dust">
+          <span class="fairy-mote" style="--x:8%;  --y:62%; --sz:4px; --dl:-0.4s; --dur:7s"></span>
+          <span class="fairy-mote" style="--x:18%; --y:44%; --sz:3px; --dl:-2.2s; --dur:9s"></span>
+          <span class="fairy-mote" style="--x:27%; --y:70%; --sz:5px; --dl:-1.3s; --dur:8s"></span>
+          <span class="fairy-mote" style="--x:36%; --y:34%; --sz:3px; --dl:-3.4s; --dur:10s"></span>
+          <span class="fairy-mote" style="--x:45%; --y:58%; --sz:4px; --dl:-0.9s; --dur:7.5s"></span>
+          <span class="fairy-mote" style="--x:54%; --y:26%; --sz:3px; --dl:-4.1s; --dur:11s"></span>
+          <span class="fairy-mote" style="--x:63%; --y:66%; --sz:5px; --dl:-2.8s; --dur:8.5s"></span>
+          <span class="fairy-mote" style="--x:72%; --y:38%; --sz:4px; --dl:-1.7s; --dur:9.5s"></span>
+          <span class="fairy-mote" style="--x:81%; --y:54%; --sz:3px; --dl:-3.9s; --dur:6.8s"></span>
+          <span class="fairy-mote" style="--x:90%; --y:30%; --sz:4px; --dl:-0.2s; --dur:10.5s"></span>
+          <span class="fairy-spark" style="--x:22%; --y:30%"></span>
+          <span class="fairy-spark" style="--x:58%; --y:48%; --dl:-2.5s"></span>
+          <span class="fairy-spark" style="--x:84%; --y:22%; --dl:-4s"></span>
+        </div>
+      </div>
+      <div class="hero-layer hero-layer--runes" style="--d:52">
+        <span class="hero-rune rune-a">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="20" cy="20" r="13" stroke-dasharray="2 4"/>
+            <path d="M20 9v22M12 16l8-7 8 7M12 24l8 7 8-7"/>
+          </svg>
+        </span>
+        <span class="hero-rune rune-b">
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M20 5 35 20 20 35 5 20Z"/><path d="M20 12v16M13 20h14"/>
+          </svg>
+        </span>
+        <span class="hero-rune rune-c">
+          <svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="20" cy="20" r="14"/><path d="M20 6v28M6 20h28" stroke-dasharray="1 5"/><circle cx="20" cy="20" r="3"/>
+          </svg>
+        </span>
+      </div>
+      <div class="hero-layer hero-layer--haze" style="--d:40"></div>
+      <div class="hero-layer hero-layer--rays" style="--d:58"></div>
+      <div class="hero-layer hero-layer--ground" style="--d:78"></div>
+      <div class="hero-layer hero-layer--leaves" style="--d:104"></div>
+    </div>
+
+    <div class="hero-content" id="hero-content">
+      <p class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        MIS @ HUB <span class="badge-sep">•</span> ASPIRING PRODUCT BA
+      </p>
+
+      <h1 class="hero-name">
+        <span class="hero-name-line">Trần Huy</span>
+        <span class="hero-name-line hero-name-accent">Nhiên</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Decoding Complex Systems. <em>Crafting Meaningful Products.</em>
+      </p>
+
+      <p class="hero-lede">
+        Giải mã các hệ thống phức tạp, kiến tạo những sản phẩm giá trị. Từ nền tảng
+        Hệ thống Thông tin Quản lý đến tư duy Product BA — nơi tài chính, trải nghiệm
+        người dùng và kiến trúc công nghệ gặp nhau.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#archive">
+          <span>Khám phá Kho Lưu Trữ Dự Án</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="cv.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span>Tải CV (PDF)</span>
+        </a>
+      </div>
+
+      <dl class="hero-stats">
+        <div><dt>Dự án BA</dt><dd>03</dd></div>
+        <div><dt>Khảo sát người dùng</dt><dd>50+</dd></div>
+        <div><dt>Năm học</dt><dd>Năm 3</dd></div>
+        <div><dt>Guild</dt><dd>HUB</dd></div>
+      </dl>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Cuộn xuống phần giới thiệu">
+      <span class="scroll-cue-text">Bước vào thư viện</span>
+      <span class="scroll-cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ================= ABOUT & SKILL TREE ================= -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">Chương I · Người Thám Hiểm</p>
+        <h2 class="section-title">Bản Đồ Kỹ Năng<br /><span class="accent">Nhà Thám Hiểm</span></h2>
+        <p class="section-lead">
+          Ba mươi phút trong thư viện, ba nhánh kỹ năng của một Product BA: hiểu người dùng,
+          mô hình hóa hệ thống, và biến hiểu biết đó thành sản phẩm chạy được.
+        </p>
+      </header>
+
+      <div class="about-grid">
+        <article class="lore-card reveal">
+          <div class="lore-head">
+            <span class="lore-kicker">Hồ sơ nhân vật</span>
+            <span class="lore-level">Lv. 03</span>
+          </div>
+          <p class="lore-lead">
+            Mình là <strong>Trần Huy Nhiên</strong>, sinh viên năm 3 ngành Hệ thống Thông tin
+            Quản lý (MIS) tại Đại học Ngân hàng TP.HCM. Mình thích đứng giữa hai bên:
+            bên trái là bài toán kinh doanh, bên phải là giới hạn của hệ thống — và viết ra
+            thứ ngôn ngữ mà cả hai bên đều hiểu.
+          </p>
+          <dl class="lore-sheet">
+            <div><dt>Lớp nhân vật</dt><dd>Product Business Analyst</dd></div>
+            <div><dt>Guild</dt><dd>MIS · Đại học Ngân hàng TP.HCM</dd></div>
+            <div><dt>Lãnh địa</dt><dd>TP. Hồ Chí Minh</dd></div>
+            <div><dt>Ngày thức tỉnh</dt><dd>20 / 11 / 2006</dd></div>
+            <div><dt>Thiên hướng</dt><dd>Business ↔ Technology</dd></div>
+            <div><dt>Vũ khí</dt><dd>PRD · BPMN · User Story · Figma</dd></div>
+          </dl>
+          <div class="lore-traits">
+            <span class="trait"><b>Phân tích</b><i style="--v:88%"></i></span>
+            <span class="trait"><b>Đồng cảm</b><i style="--v:92%"></i></span>
+            <span class="trait"><b>Tài liệu</b><i style="--v:90%"></i></span>
+            <span class="trait"><b>Giao tiếp</b><i style="--v:84%"></i></span>
+          </div>
+        </article>
+
+        <div class="skill-tree reveal" aria-label="Cây kỹ năng ba nhánh">
+          <article class="branch">
+            <header class="branch-head">
+              <span class="branch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3 11c.6.5 1 1.2 1 2v1h4v-1c0-.8.4-1.5 1-2a6 6 0 0 0-3-11Z"/></svg>
+              </span>
+              <div>
+                <h3>Business &amp; Product Discovery</h3>
+                <p>Nhánh Khám Phá · hiểu vấn đề trước khi viết giải pháp</p>
+              </div>
+            </header>
+            <ul class="branch-skills">
+              <li><span class="skill-name">Requirement Elicitation</span><span class="skill-bar"><i style="--v:88%"></i></span><span class="skill-lv">88</span></li>
+              <li><span class="skill-name">User Stories</span><span class="skill-bar"><i style="--v:90%"></i></span><span class="skill-lv">90</span></li>
+              <li><span class="skill-name">Acceptance Criteria</span><span class="skill-bar"><i style="--v:86%"></i></span><span class="skill-lv">86</span></li>
+              <li><span class="skill-name">MVP Scoping</span><span class="skill-bar"><i style="--v:82%"></i></span><span class="skill-lv">82</span></li>
+              <li><span class="skill-name">Competitor Analysis</span><span class="skill-bar"><i style="--v:80%"></i></span><span class="skill-lv">80</span></li>
+            </ul>
+          </article>
+
+          <article class="branch">
+            <header class="branch-head">
+              <span class="branch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3v4"/><path d="M6.5 10v4a3 3 0 0 0 3 3h4"/></svg>
+              </span>
+              <div>
+                <h3>System &amp; Data Modeling</h3>
+                <p>Nền tảng MIS · biến yêu cầu thành mô hình kiểm chứng được</p>
+              </div>
+            </header>
+            <ul class="branch-skills">
+              <li><span class="skill-name">BPMN 2.0</span><span class="skill-bar"><i style="--v:86%"></i></span><span class="skill-lv">86</span></li>
+              <li><span class="skill-name">UML (Use Case · Sequence · Activity)</span><span class="skill-bar"><i style="--v:84%"></i></span><span class="skill-lv">84</span></li>
+              <li><span class="skill-name">ERD</span><span class="skill-bar"><i style="--v:88%"></i></span><span class="skill-lv">88</span></li>
+              <li><span class="skill-name">SQL cơ bản</span><span class="skill-bar"><i style="--v:76%"></i></span><span class="skill-lv">76</span></li>
+              <li><span class="skill-name">API Documentation</span><span class="skill-bar"><i style="--v:74%"></i></span><span class="skill-lv">74</span></li>
+            </ul>
+          </article>
+
+          <article class="branch">
+            <header class="branch-head">
+              <span class="branch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 9 5l6 12"/><path d="M5.5 12.5h7"/><path d="M16 8h5v9h-5z"/><path d="M16 12h3"/></svg>
+              </span>
+              <div>
+                <h3>UI/UX &amp; Agile Delivery</h3>
+                <p>Theo Giao Hàng · từ wireframe đến UAT</p>
+              </div>
+            </header>
+            <ul class="branch-skills">
+              <li><span class="skill-name">Wireframing &amp; Prototyping (Figma)</span><span class="skill-bar"><i style="--v:85%"></i></span><span class="skill-lv">85</span></li>
+              <li><span class="skill-name">Scrum / Agile</span><span class="skill-bar"><i style="--v:80%"></i></span><span class="skill-lv">80</span></li>
+              <li><span class="skill-name">UAT Testing</span><span class="skill-bar"><i style="--v:78%"></i></span><span class="skill-lv">78</span></li>
+              <li><span class="skill-name">Jira / Notion</span><span class="skill-bar"><i style="--v:83%"></i></span><span class="skill-lv">83</span></li>
+              <li><span class="skill-name">Test Scenarios</span><span class="skill-bar"><i style="--v:81%"></i></span><span class="skill-lv">81</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT ARCHIVE ================= -->
+  <section class="section archive" id="archive">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">Chương II · Kho Lưu Trữ</p>
+        <h2 class="section-title">Ba Cổ Thư<br /><span class="accent">Product BA Thực Chiến</span></h2>
+        <p class="section-lead">
+          Mỗi cuốn là một case study hoàn chỉnh: vấn đề, người dùng, luồng nghiệp vụ,
+          phạm vi MVP và chỉ số kỳ vọng. Chạm vào gáy sách để mở.
+        </p>
+      </header>
+
+      <div class="archive-grid">
+        <article class="grimoire reveal" data-project="finsplit" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Mở case study HUB FinSplit">
+          <div class="grimoire-inner">
+            <span class="grimoire-spine" aria-hidden="true"></span>
+            <span class="grimoire-corner" aria-hidden="true"></span>
+            <span class="grimoire-index">Tome I</span>
+            <span class="grimoire-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M9 15.5c1.8 1.6 4.2 1.6 6 0"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </span>
+            <h3>HUB FinSplit</h3>
+            <p class="grimoire-tag">Quản lý chi tiêu &amp; chia tiền nhóm tích hợp VietQR</p>
+            <ul class="grimoire-chips">
+              <li>PRD</li><li>Use Case</li><li>Debt-settlement algorithm</li><li>Figma</li>
+            </ul>
+            <span class="grimoire-open">Mở cổ thư <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </article>
+
+        <article class="grimoire reveal" data-project="oms" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Mở case study LocalBrand Omnichannel OMS">
+          <div class="grimoire-inner">
+            <span class="grimoire-spine" aria-hidden="true"></span>
+            <span class="grimoire-corner" aria-hidden="true"></span>
+            <span class="grimoire-index">Tome II</span>
+            <span class="grimoire-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+            </span>
+            <h3>LocalBrand OMS</h3>
+            <p class="grimoire-tag">Hệ thống quản lý đơn hàng &amp; tồn kho đa kênh</p>
+            <ul class="grimoire-chips">
+              <li>BPMN 2.0</li><li>ERD</li><li>User Stories</li><li>UAT</li>
+            </ul>
+            <span class="grimoire-open">Mở cổ thư <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </article>
+
+        <article class="grimoire reveal" data-project="eduqueue" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Mở case study EduQueue &amp; Smart Study Space">
+          <div class="grimoire-inner">
+            <span class="grimoire-spine" aria-hidden="true"></span>
+            <span class="grimoire-corner" aria-hidden="true"></span>
+            <span class="grimoire-index">Tome III</span>
+            <span class="grimoire-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M3.5 8.5h2M18.5 8.5h2"/></svg>
+            </span>
+            <h3>EduQueue</h3>
+            <p class="grimoire-tag">Đặt chỗ thư viện &amp; phòng học nhóm thông minh</p>
+            <ul class="grimoire-chips">
+              <li>Journey Map</li><li>MVP Scope</li><li>QR check-in</li><li>Metrics</li>
+            </ul>
+            <span class="grimoire-open">Mở cổ thư <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="eyebrow">Chương III · Guild Hall</p>
+        <h2 class="section-title">Gửi Một<br /><span class="accent">Lá Thư</span></h2>
+        <p class="section-lead">
+          Cơ hội thực tập, dự án BA, hay chỉ một cuộc trò chuyện về sản phẩm —
+          mình luôn sẵn sàng mở cổng thư viện.
+        </p>
+      </header>
+
+      <div class="contact-grid">
+        <aside class="courier-card reveal">
+          <div class="courier-head">
+            <span class="seal-mark" aria-hidden="true">THN</span>
+            <div>
+              <strong>Trần Huy Nhiên</strong>
+              <span>Product Business Analyst · Intern-ready</span>
+            </div>
+          </div>
+          <ul class="courier-info">
+            <li><span>Ngày sinh</span><b>20 / 11 / 2006</b></li>
+            <li><span>Học vấn</span><b>MIS · ĐH Ngân hàng TP.HCM</b></li>
+            <li><span>Khu vực</span><b>TP. Hồ Chí Minh</b></li>
+            <li><span>Trạng thái</span><b class="status-open">Đang tìm cơ hội thực tập</b></li>
+          </ul>
+          <div class="courier-links">
+            <a href="mailto:tranhuynhien901@gmail.com">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Email
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.47-2.2 3v5.8h-4V9Z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </aside>
+
+        <form class="letter reveal" id="letter-form" novalidate>
+          <div class="letter-paper">
+            <div class="letter-head">
+              <span>Thư gửi từ <b>Guild Hall</b></span>
+              <span class="letter-date" id="letter-date">—</span>
+            </div>
+
+            <label class="field">
+              <span>Tên của bạn</span>
+              <input type="text" name="name" id="f-name" autocomplete="name" placeholder="Người gửi thư..." required />
+              <em class="field-error" data-error-for="name"></em>
+            </label>
+
+            <label class="field">
+              <span>Email liên hệ</span>
+              <input type="email" name="email" id="f-email" autocomplete="email" placeholder="ban@congty.vn" required />
+              <em class="field-error" data-error-for="email"></em>
+            </label>
+
+            <label class="field">
+              <span>Nội dung</span>
+              <textarea name="message" id="f-message" rows="4" placeholder="Mình muốn trao đổi về..." required></textarea>
+              <em class="field-error" data-error-for="message"></em>
+            </label>
+
+            <div class="letter-foot">
+              <span class="letter-note">Thư sẽ được niêm phong bằng sáp đỏ.</span>
+              <button class="btn btn-primary seal-btn" id="seal-btn" type="submit">
+                <span>Niêm phong &amp; gửi</span>
+                <span class="seal-wax" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="letter-success" id="letter-success" role="status" aria-live="polite" hidden>
+              <strong>Đã niêm phong.</strong> Thư của bạn đã sẵn sàng. Hãy bấm nút bên dưới để gửi
+              qua ứng dụng email của bạn.
+              <a class="mailto-link" id="mailto-link" href="#">Mở ứng dụng email →</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-mark">Trần Huy Nhiên</p>
+    <p class="footer-meta">20/11/2006 · TP.HCM · MIS @ HUB · Aspiring Product BA</p>
+    <p class="footer-note">Thư viện cổ giữa rừng nguyên sinh — xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+  </div>
+</footer>
+
+<!-- ================= CASE STUDY MODAL ================= -->
+<div class="modal" id="case-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="reader" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <div class="reader-roll reader-roll--top" aria-hidden="true"></div>
+    <div class="reader-inner">
+      <header class="reader-head">
+        <p class="reader-index" id="case-index">Tome I</p>
+        <h2 id="case-title">Case Study</h2>
+        <p class="reader-sub" id="case-sub"></p>
+        <ul class="reader-meta" id="case-meta"></ul>
+        <button class="reader-close" type="button" data-close aria-label="Đóng cổ thư">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="reader-body" id="case-body" tabindex="0"></div>
+
+      <footer class="reader-foot">
+        <button class="btn btn-ghost reader-nav" id="case-prev" type="button">← Tome trước</button>
+        <button class="btn btn-primary reader-nav" id="case-next" type="button">Tome tiếp →</button>
+      </footer>
+    </div>
+    <div class="reader-roll reader-roll--bottom" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

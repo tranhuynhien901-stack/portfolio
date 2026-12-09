@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CV — Trần Huy Nhiên · Product Business Analyst</title>
+<meta name="description" content="CV của Trần Huy Nhiên — sinh viên MIS @ HUB, định hướng Product Business Analyst." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1c1408;
+    --muted: #5c5347;
+    --line: #d9ccb3;
+    --gold: #a9760f;
+    --paper: #fdfaf2;
+    --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    --serif: "Playfair Display", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: #101a13; }
+  body {
+    margin: 0;
+    padding: 28px 16px 60px;
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(60% 40% at 50% 0%, rgba(234, 179, 8, 0.12), transparent 70%),
+      #101a13;
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: #c9d3c4;
+    font-size: 11px;
+  }
+  .toolbar a { color: #e6d59a; text-decoration: none; }
+  .toolbar a:hover { text-decoration: underline; }
+  .print-btn {
+    border: 1px solid rgba(234, 179, 8, 0.5);
+    background: linear-gradient(135deg, #facc15, #d99a10);
+    color: #241704;
+    font: 600 11px/1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .print-btn:hover { filter: brightness(1.06); }
+
+  .sheet {
+    width: 210mm;
+    min-height: 296mm;
+    margin: 0 auto;
+    padding: 16mm 15mm 14mm;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(247, 239, 222, 0.4)),
+      url("assets/parchment.jpg");
+    background-size: cover;
+    background-blend-mode: screen, multiply;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+    position: relative;
+    overflow: hidden;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 8mm;
+    border: 1px solid rgba(120, 85, 40, 0.22);
+    pointer-events: none;
+  }
+  .inner { position: relative; z-index: 1; }
+
+  header.cv-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+    border-bottom: 2px solid rgba(120, 85, 40, 0.35);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.05;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .tagline { font-size: 11px; color: var(--muted); margin: 0; max-width: 46ch; }
+  .contact {
+    text-align: right;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.9;
+    white-space: nowrap;
+  }
+  .contact b { color: var(--ink); font-weight: 600; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4a3210;
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(120, 85, 40, 0.4), transparent);
+  }
+
+  p { margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 14px; }
+  li { margin-bottom: 3px; }
+  strong { font-weight: 600; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+
+  .skills-row { display: grid; grid-template-columns: 128px 1fr; gap: 4px 10px; }
+  .skills-row dt { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; padding-top: 2px; }
+  .skills-row dd { margin: 0; font-size: 10.5px; }
+
+  .job { margin-bottom: 9px; }
+  .job-title { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .job-title b { font-size: 11.5px; }
+  .job-title span { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .job p { color: #463d31; }
+  .job .stack { font-size: 9.5px; color: var(--gold); margin-top: 2px; }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; font-size: 10.5px; }
+  .meta-grid b { font-weight: 600; }
+
+  .foot-note {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 9px;
+    color: #7a705f;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #fff; }
+    body { padding: 0; font-size: 10.5px; }
+    .toolbar { display: none; }
+    .sheet {
+      width: 210mm;
+      min-height: auto;
+      margin: 0;
+      box-shadow: none;
+      padding: 12mm 13mm;
+      background: #fff;
+      background-image: none;
+    }
+    .sheet::before { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @media (max-width: 900px) {
+    .sheet { width: 100%; min-height: 0; padding: 22px 18px; }
+    .sheet::before { inset: 10px; }
+    header.cv-head { flex-direction: column; gap: 10px; }
+    .contact { text-align: left; white-space: normal; }
+    .two-col { grid-template-columns: 1fr; }
+    .skills-row { grid-template-columns: 110px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="index.html">← Quay lại thư viện</a>
+  <button class="print-btn" type="button" id="print-btn">In / Lưu thành PDF</button>
+</div>
+
+<main class="sheet">
+  <div class="inner">
+
+    <header class="cv-head">
+      <div>
+        <h1>Trần Huy Nhiên</h1>
+        <p class="role">Product Business Analyst · MIS @ HUB</p>
+        <p class="tagline">Sinh viên năm 3 ngành Hệ thống Thông tin Quản lý. Cầu nối giữa tư duy kinh doanh, trải nghiệm người dùng và kiến trúc hệ thống.</p>
+      </div>
+      <div class="contact">
+        <div><b>20/11/2006</b> · TP. Hồ Chí Minh</div>
+        <div>tranhuynhien901@gmail.com</div>
+        <div>linkedin.com/in/tranhuynhien</div>
+        <div>github.com/tranhuynhien</div>
+      </div>
+    </header>
+
+    <h2>Tóm tắt</h2>
+    <p>
+      Định hướng Product BA với nền tảng Hệ thống Thông tin Quản lý: phân tích nghiệp vụ, mô hình hóa
+      quy trình và dữ liệu, viết đặc tả sản phẩm và kiểm thử nghiệm thu. Đã hoàn thành ba case study
+      thực chiến về quản lý chi tiêu nhóm (VietQR), quản lý đơn hàng đa kênh và đặt chỗ thư viện.
+      Mục tiêu: thực tập Product BA / Business Analyst tại môi trường sản phẩm hoặc fintech.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h2>Học vấn</h2>
+        <div class="job">
+          <div class="job-title"><b>Đại học Ngân hàng TP.HCM (HUB)</b><span>2024 – nay</span></div>
+          <p>Chuyên ngành Hệ thống Thông tin Quản lý (MIS) · Sinh viên năm 3.</p>
+          <p>Môn trọng tâm: Phân tích &amp; thiết kế hệ thống, Cơ sở dữ liệu, Quy trình nghiệp vụ, Quản trị dự án CNTT.</p>
+        </div>
+
+        <h2>Chứng chỉ &amp; hoạt động</h2>
+        <ul>
+          <li>Figma cơ bản → nâng cao (tự học, dự án cá nhân).</li>
+          <li>Scrum &amp; Agile Foundations (khóa học trực tuyến).</li>
+          <li>Thành viên câu lạc bộ học thuật, hỗ trợ tổ chức sự kiện.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Kỹ năng</h2>
+        <dl class="skills-row">
+          <dt>Khám phá</dt>
+          <dd>Requirement Elicitation · User Stories · Acceptance Criteria · MVP Scoping · Competitor Analysis</dd>
+          <dt>Mô hình hóa</dt>
+          <dd>BPMN 2.0 · UML (Use Case, Sequence, Activity) · ERD · SQL cơ bản · API Documentation</dd>
+          <dt>Giao hàng</dt>
+          <dd>Figma (wireframe &amp; prototype) · Scrum/Agile · UAT Testing · Jira · Notion</dd>
+          <dt>Ngôn ngữ</dt>
+          <dd>Tiếng Việt (bản ngữ) · Tiếng Anh (đọc tài liệu kỹ thuật, giao tiếp cơ bản)</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h2>Dự án tiêu biểu</h2>
+
+    <div class="job">
+      <div class="job-title"><b>HUB FinSplit — Quản lý chi tiêu &amp; chia tiền nhóm (VietQR)</b><span>Product BA · 8 tuần</span></div>
+      <ul>
+        <li>Khảo sát 52 sinh viên HUB và phỏng vấn sâu 6 người; xác định ba điểm đau: không biết tiền đi đâu, không nhớ ai nợ ai, ngại nhắc nợ.</li>
+        <li>Viết PRD 14 trang, Use Case Diagram, 11 wireframe trên Figma và prototype tương tác.</li>
+        <li>Thiết kế thuật toán tối ưu công nợ: số giao dịch tối đa n−1; ví dụ 4 người giảm từ 6 xuống 3 giao dịch (giảm khoảng 40%).</li>
+      </ul>
+      <p class="stack">PRD · Use Case · Debt-settlement algorithm · ERD · Figma</p>
+    </div>
+
+    <div class="job">
+      <div class="job-title"><b>LocalBrand Omnichannel OMS — Đơn hàng &amp; tồn kho đa kênh</b><span>Product BA · 10 tuần</span></div>
+      <ul>
+        <li>Phân tích quy trình AS-IS (14 tác vụ, 5 điểm nghẽn) và thiết kế TO-BE bằng BPMN 2.0 với cơ chế giữ tồn 15 phút.</li>
+        <li>Thiết kế ERD cho Sản phẩm – Biến thể Size – Đơn hàng – Khuyến mãi – Giao dịch tồn kho.</li>
+        <li>Đặc tả 21 user stories kèm tiêu chí nghiệm thu Given–When–Then và bộ 18 kịch bản UAT.</li>
+      </ul>
+      <p class="stack">BPMN 2.0 · ERD · User Stories · UAT · Jira</p>
+    </div>
+
+    <div class="job">
+      <div class="job-title"><b>EduQueue &amp; Smart Study Space — Đặt chỗ thư viện thông minh</b><span>Product BA · 7 tuần</span></div>
+      <ul>
+        <li>Xây dựng User Journey Map cho sinh viên và thủ thư từ quan sát 3 buổi và 12 buổi phỏng vấn.</li>
+        <li>Chốt phạm vi MVP: đặt chỗ theo khung giờ, check-in QR, tự động nhả chỗ sau 15 phút, danh sách chờ.</li>
+        <li>Thiết kế máy trạng thái chỗ ngồi và bộ chỉ số: Adoption Rate, No-show Rate, công suất chỗ.</li>
+      </ul>
+      <p class="stack">User Journey Map · State machine · MVP Scope · Prototype · Metrics</p>
+    </div>
+
+    <div class="foot-note">
+      <span>Trần Huy Nhiên · Portfolio: thư viện cổ tương tác</span>
+      <span>Cập nhật: 12/2026</span>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('print-btn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  })();
+</script>
+</body>
+</html>

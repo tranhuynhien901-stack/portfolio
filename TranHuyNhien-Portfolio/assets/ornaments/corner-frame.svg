@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" preserveAspectRatio="none" fill="none" stroke="#eab308" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="c">
+      <path d="M0 78V26C0 11 11 0 26 0h52" stroke-width="1.2" opacity=".85"/>
+      <path d="M10 78V30c0-11 9-20 20-20h48" stroke-width="1.1" opacity=".4"/>
+      <path d="M26 15 33 26 26 37 19 26Z" stroke-width="1.2" opacity=".9"/>
+      <circle cx="26" cy="26" r="1.8" fill="#eab308" stroke="none"/>
+      <path d="M54 9c9-4 18-2 25 5-9 4-18 2-25-5Z" fill="#eab308" fill-opacity=".18" stroke="none"/>
+      <path d="M9 54c-4 9-2 18 5 25 4-9 2-18-5-25Z" fill="#eab308" fill-opacity=".18" stroke="none"/>
+      <circle cx="66" cy="4" r="1.3" fill="#eab308" stroke="none" opacity=".6"/>
+      <circle cx="4" cy="66" r="1.3" fill="#eab308" stroke="none" opacity=".6"/>
+    </g>
+  </defs>
+  <use href="#c"/>
+  <use href="#c" transform="translate(480 0) scale(-1 1)"/>
+  <use href="#c" transform="translate(0 480) scale(1 -1)"/>
+  <use href="#c" transform="translate(480 480) scale(-1 -1)"/>
+</svg>
