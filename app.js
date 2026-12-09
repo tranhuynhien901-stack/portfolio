@@ -559,7 +559,7 @@
         const el = entry.target;
         const siblings = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal')) : [];
         const idx = Math.max(0, siblings.indexOf(el));
-        el.style.transitionDelay = Math.min(idx, 3) * 100 + 'ms';
+        el.style.animationDelay = Math.min(idx, 3) * 110 + 'ms';
         el.classList.add('is-visible');
         io.unobserve(el);
       });

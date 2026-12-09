@@ -408,22 +408,68 @@ button { cursor: pointer; }
   to   { transform: translate3d(1.5%, -1%, 0) scale(1.1); }
 }
 
+/* light shafts from the atrium windows */
 .hero-layer--rays {
-  background: repeating-linear-gradient(
-    104deg,
-    rgba(255, 238, 190, 0) 0px,
-    rgba(255, 238, 190, 0) 46px,
-    rgba(255, 238, 190, 0.1) 60px,
-    rgba(255, 238, 190, 0) 86px
-  );
+  pointer-events: none;
   mix-blend-mode: screen;
-  filter: blur(9px);
-  opacity: 0.5;
-  animation: ray-breathe 14s ease-in-out infinite alternate;
+  opacity: 0.9;
 }
-@keyframes ray-breathe {
-  from { opacity: 0.32; }
-  to   { opacity: 0.62; }
+.hero-ray {
+  position: absolute;
+  top: -22%;
+  left: var(--x);
+  width: var(--w, 4.5%);
+  height: 165%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 247, 214, 0.5) 0%,
+    rgba(255, 235, 176, 0.2) 44%,
+    rgba(255, 232, 170, 0) 84%
+  );
+  filter: blur(13px);
+  transform-origin: 50% 0;
+  transform: rotate(var(--r, 12deg));
+  animation: ray-sway var(--dur, 17s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+@keyframes ray-sway {
+  from { opacity: 0.14; transform: rotate(var(--r)) scaleY(0.9); }
+  to   { opacity: 0.5;  transform: rotate(calc(var(--r) + 2.5deg)) scaleY(1.02); }
+}
+.hero-layer--rays::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  top: 0;
+  width: 48vmax;
+  height: 42vmax;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 249, 219, 0.32), rgba(255, 226, 150, 0.1) 40%, transparent 68%);
+  filter: blur(10px);
+  animation: ray-bloom 11s ease-in-out infinite alternate;
+}
+@keyframes ray-bloom {
+  from { opacity: 0.45; }
+  to   { opacity: 0.9; }
+}
+
+/* slow rising motes across the whole hero */
+.hero-layer--drift { pointer-events: none; }
+.drift-mote {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--sz, 4px);
+  height: var(--sz, 4px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fffdf2, rgba(253, 230, 138, 0.55) 46%, rgba(16, 185, 129, 0) 72%);
+  box-shadow: 0 0 9px 2px rgba(253, 230, 138, 0.26);
+  opacity: 0;
+  animation: mote-rise var(--dur, 26s) linear var(--dl, 0s) infinite;
+}
+@keyframes mote-rise {
+  0%   { opacity: 0; transform: translate3d(0, 44px, 0) scale(0.5); }
+  12%  { opacity: 0.85; }
+  70%  { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(20px, -330px, 0) scale(1.1); }
 }
 
 .hero-layer--ground {
@@ -486,6 +532,39 @@ button { cursor: pointer; }
   letter-spacing: -0.015em;
   margin-bottom: 18px;
   text-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.22));
+}
+
+/* glowing gold script stroke behind the name */
+.hero-swash {
+  position: absolute;
+  left: -4%;
+  top: -14%;
+  width: min(600px, 92%);
+  height: auto;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.hero-swash path {
+  fill: none;
+  stroke: rgba(253, 230, 138, 0.9);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8)) drop-shadow(0 0 18px rgba(234, 179, 8, 0.42));
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: swash-draw 2.6s 0.5s ease-out forwards, swash-pulse 7s 3.2s ease-in-out infinite;
+}
+.hero-swash path:nth-child(2) { animation-delay: 1s, 3.8s; }
+@keyframes swash-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes swash-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.9; }
 }
 .hero-name-line { display: block; animation: fade-up 1s 220ms both cubic-bezier(0.22, 0.61, 0.36, 1); }
 .hero-name-accent {
@@ -793,13 +872,17 @@ button { cursor: pointer; }
   max-width: 62ch;
 }
 
-/* reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(34px);
-  transition: opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+/* reveal: spring pop when the block enters the viewport */
+.reveal { opacity: 0; }
+.reveal.is-visible {
+  animation: reveal-pop 880ms cubic-bezier(0.18, 1.32, 0.36, 1) both;
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+@keyframes reveal-pop {
+  0%   { opacity: 0; transform: translateY(46px) scale(0.93); }
+  55%  { opacity: 1; transform: translateY(-8px) scale(1.015); }
+  78%  { transform: translateY(4px) scale(0.997); }
+  100% { opacity: 1; transform: none; }
+}
 
 /* ---------- 7. About ---------- */
 .about-grid {
@@ -1845,7 +1928,8 @@ body.modal-open { overflow: hidden; }
   .hero-rune { display: none; }
   .fx-glow { width: 24vmax; height: 24vmax; opacity: 0.7; }
   .fairy-dust { left: 55%; width: 42%; opacity: 0.8; }
-  .hero-layer--rays { opacity: 0.34; }
+  .hero-layer--rays { opacity: 0.5; }
+  .hero-swash { left: -8%; top: -8%; width: 106%; opacity: 0.5; }
   .hero-layer--ground {
     background:
       linear-gradient(180deg, rgba(6, 14, 9, 0.35) 0%, rgba(3, 8, 5, 0.82) 56%, var(--forest-deep) 100%),
@@ -1906,6 +1990,8 @@ body.modal-open { overflow: hidden; }
     transition-duration: 0.001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .reveal.is-visible { animation: none; }
+  .hero-swash path { stroke-dashoffset: 0; }
   .skill-bar i { transform: scaleX(1); }
   .hero-layer { transform: none !important; }
 }
